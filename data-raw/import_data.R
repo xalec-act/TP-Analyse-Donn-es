@@ -2,6 +2,8 @@
 ### Fichier pour importer et nettoyer les données
 ###
 
+library(rsample)
+
 ### Chargement des données ----------------------------------------------------
 
 ## Vins blancs
