@@ -1,4 +1,9 @@
 
+###
+### Fonctions utiles pour visualiser les résultat de l'ACP
+### Elles sont tirées du code fourni en classe
+###
+
 tracer_variance <- function(valeurs, titre) {
   ancien_par <- par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
   on.exit(par(ancien_par))

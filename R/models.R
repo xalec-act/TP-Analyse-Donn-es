@@ -2,7 +2,7 @@
 source("data-raw/import_data.R")
 source("data-raw/import_acp.R")
 source("R/train_model.R")
-source("R/plot_predictions.R")
+source("R/plot_functions.R")
 source("R/calculate_metrics.R")
 
 library(tidymodels)
@@ -14,7 +14,7 @@ library(patchwork)
 knn <- train_model(
   data_train = white_train,
   data_test = white_test,
-  "kknn",
+  engine = "kknn",
   model_name = "KNN",
   normalize = TRUE
 )
@@ -23,7 +23,7 @@ knn <- train_model(
 rf <- train_model(
   data_train = white_train,
   data_test = white_test,
-  "ranger",
+  engine = "ranger",
   model_name = "RF"
 )
 
@@ -97,7 +97,7 @@ plot_importance(rf$training_fit)
 rf_acp <- train_model(
   data_train = white_acp_train,
   data_test = white_acp_test,
-  "ranger",
+  engine = "ranger",
   model_name = "RF_ACP"
 )
 

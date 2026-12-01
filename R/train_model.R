@@ -1,5 +1,5 @@
 ###
-### Fonction générale pour entraîner un modèle de 
+### Fonction générale pour entraîner un modèle
 ###
 
 library(tidymodels)
@@ -36,24 +36,30 @@ train_model <- function(
   ##
   ## quality ~ . signifie que toutes les autres variables
   ## sont utilisées pour prédire la qualité.
-  ##
-  ## La variable colour est transformée en variable indicatrice,
-  ## puisque les modèles supportés exigent des prédicteurs numériques.
   model_rec <- recipe(
     quality ~ .,
     data = data_train
   ) |>
-    step_zv(all_predictors())
+    step_zv(all_predictors()) # Retrait des variables à variance nulle.
+                              # Étape généralement incluse à un workflow
+                              # mais pas utilisée dans notre contexte
   
+  # Normalisation des variables prédictives
   if (normalize) {
     model_rec <- model_rec |>
       step_normalize(all_numeric_predictors())
   }
   
+  # Définition des mesures de performance
   model_metrics <- metric_set(mae, rmse, rsq)
   
+  # Définition du modèle en fonction de l'argument "engine"
+  # l'objet "model_spec" définit le modèle lui même
+  # l'objet "param_grid" définit l'ensemble des hyperparamètres à sélectionner
+  # par validation croisée
   if (engine == "kknn") {
     
+    # One-hot encoding
     model_rec <- model_rec |>
       step_dummy(all_nominal_predictors())
     
@@ -92,6 +98,7 @@ train_model <- function(
     
   } else if (engine == "xgboost") {
     
+    # Modèle envisagé, mais pas utilisé dans le cadre du projet
     model_rec <- model_rec |>
       step_dummy(all_nominal_predictors())
     
@@ -123,10 +130,14 @@ train_model <- function(
       size = 10
     )
   } else if (engine == "rpartScore") {
-    
+                                      
+    # Modèle envisagé, mais pas utilisé dans le cadre du projet
     model_rec <- model_rec |>
       step_mutate(
-        quality = ordered(quality, levels = min(.data$quality):max(.data$quality))
+        quality = ordered(
+          quality,
+          levels = min(.data$quality):max(.data$quality)
+        )
       )
     
     model_spec <- decision_tree(
@@ -171,8 +182,11 @@ train_model <- function(
   )
   
   ## Finaliser le workflow
+  # La mesure utilisée pour sélectionner les hyperparamètres est le MAE
+  # par défaut, mais peut être spécifiée par l'argument "selection_metric"
   selection_metric <- selection_metric %||% 
     names(attr(model_metrics, "metrics"))[1]
+  
   final_workflow <- finalize_workflow(
     model_workflow,
     select_best(model_tuning, metric = selection_metric)
