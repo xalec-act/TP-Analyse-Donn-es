@@ -54,7 +54,7 @@ null <- list(
 list(knn, rf) |>
   map(function(model) {
     select_best(model$model_tuning, metric = "mae") |>
-        select(!.config)
+        dplyr::select(!.config)
   }) |>
   bind_rows()
 
@@ -62,14 +62,14 @@ list(knn, rf) |>
 list(knn, rf, null) |>
   map(\(model) model$training_performance) |>
   bind_rows() |>
-  select(!.estimator) |>
+  dplyr::select(!.estimator) |>
   pivot_wider(names_from = .metric, values_from = .estimate)
 
 ## Performance de test
 list(knn, rf, null) |>
   map(\(model) model$test_performance) |>
   bind_rows() |>
-  select(!.estimator) |>
+  dplyr::select(!.estimator) |>
   pivot_wider(names_from = .metric, values_from = .estimate)
 
 ## Visualisation de la performance du modèle final ----------------------------

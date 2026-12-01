@@ -8,8 +8,6 @@ library(kknn)
 library(ranger)
 library(ordered)
 library(rpartScore)
-library(conflicted)
-conflicts_prefer(dplyr::select(), dplyr::filter())
 
 source("R/calculate_metrics.R")
 
