@@ -8,6 +8,23 @@ source("R/plot_functions.R")
 
 library(dplyr)
 
+## Analyser les données -------------------------------------------------------
+white_wines <- rbind(white_test, white_train)[-12]
+
+tab_quantiles <- data.frame(
+    t(
+        sapply(
+            white_wines,
+            quantile,
+            probs = c(0, 0.25, 0.50, 0.75, 1),
+            na.rm = TRUE
+        )
+    )
+)
+
+colnames(tab_quantiles) <- c("Min", "Q1", "Médiane", "Q3", "Max")
+tab_quantiles
+
 ## Distribution de la variable réponse ----------------------------------------
 
 # Variable réponse
@@ -57,7 +74,7 @@ tracer_cercle(
       1.1, -0.8, # residual.sugar
       0.6, -1.2, # free.sulfur.dioxide
       0.75, 1 # citric.acid
-    ), 
+    ),
     byrow = TRUE,
     ncol = 2
   )
@@ -73,7 +90,7 @@ tracer_cercle(
       1, -0.9, # total.sulfur.dioxide
       0.7, -1.05, # free.sulfur.dioxide
       0.3, -1.2 # citric.acid
-    ), 
+    ),
     byrow = TRUE,
     ncol = 2
   )
