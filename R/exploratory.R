@@ -27,11 +27,7 @@ tab_quantiles
 
 ## Distribution de la variable réponse ----------------------------------------
 
-# Variable réponse
 plot_quality_distribution(bind_rows(white_train, white_test))
-
-# Variables prédictives
-# TODO
 
 ## ACP ------------------------------------------------------------------------
 
