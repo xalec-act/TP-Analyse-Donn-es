@@ -3,7 +3,9 @@
 Équipe 3 : Jérémy Tremblay, Xavier Leclerc, Charles-André Roux
 
 Le dépôt contient l'ensemble du code ayant servi à effectuer une analyse
-exploratoire et prédictive de la qualité du vin blanc.
+exploratoire et prédictive de la qualité du vin blanc. Il est à noter que nous 
+avons utilisé Copilot afin de s'aider dans la conception des différents modèles 
+(la fonction `train_model`).
 
 ## Utilisation
 
